@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 # Dependencies are installed on the build platform (not under QEMU emulation when cross-building for
 # arm64): every runtime dependency is pure JavaScript, so node_modules is identical on all platforms.
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 AS deps
+FROM --platform=$BUILDPLATFORM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
-FROM node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4
 LABEL org.opencontainers.image.title="stampfill" \
       org.opencontainers.image.description="Stamp text onto PDF templates from a web form, then print or download the result" \
       org.opencontainers.image.source="https://github.com/PhilippMundhenk/stampfill" \
